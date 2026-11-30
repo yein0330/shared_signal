@@ -5,7 +5,10 @@ __pycache__/
 *.egg-info/
 
 # Large datasets, binary feature dumps, caches, logs, legacy runs
-data/
+data/*
+!data/handoff_70b/
+data/handoff_70b/*
+!data/handoff_70b/*.gz
 logs/
 runs_v0_raw_prompt/
 *.pt

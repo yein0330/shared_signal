@@ -4,33 +4,24 @@
 
 ---
 
-## 1. 무엇을 옮기면 되는가? (초경량 Handoff)
+## 1. 무엇을 옮기면 되는가? (제로 복사 — `git clone` 1회로 완료)
 
 `data/` 전체(`1.1 GB`)를 옮길 필요가 없습니다.  
-기존 RTX 4090에서 `src/20a_export_70b_payloads.py`로 생성한 **압축 번들 2개(`~5~10 MB` 수준)**만 옮기면 됩니다.
+기존 RTX 4090에서 `src/20a_export_70b_payloads.py`로 생성한 **경량 70B 평가 번들 2개(`총 17.8 MB`)가 이 GitHub 저장소에 이미 포함**되어 있습니다.
 
 | 항목 | 위치 | 용도 |
 |---|---|---|
-| 코드 + 기존 결과 | GitHub 레포 `git clone` | 전체 스크립트 및 7B 기준선 결과 |
-| 70B 평가 번들 | `data/handoff_70b/unique_prompts_70b.jsonl.gz` | 1,030건 Full Context + 모든 라우터·압축 조건 고유 프롬프트 (LLMLingua-2 포함) |
-| 70B 매니페스트 | `data/handoff_70b/manifest_70b.json.gz` | 1,030건 메타데이터, `k=20` LOTO 라우터 점수, 로컬 3B 응답 및 플랜 정의 |
-
-### (기존 RTX 4090에서 번들 전송 예시)
-```bash
-# 기존 서버에서 번들 생성 (이미 완료되어 있으면 생략)
-python3 src/20a_export_70b_payloads.py
-
-# PRO 6000 서버로 2개 파일만 복사 (수 초 소요)
-scp -r data/handoff_70b <user>@<pro6000_host>:~/shared_prefill_v2/data/
-```
+| 코드 + 기존 7B 결과 | `src/`, `results/` | 전체 스크립트 및 7B 기준선·통제·Pareto 결과 |
+| 70B 평가 번들 (`17.44 MB`) | `data/handoff_70b/unique_prompts_70b.jsonl.gz` | 1,030건 Full Context + 26개 실험 플랜 고유 프롬프트 4,129건 (LLMLingua-2 포함) |
+| 70B 매니페스트 (`0.35 MB`) | `data/handoff_70b/manifest_70b.json.gz` | 1,030건 메타데이터, `k=20` LOTO 라우터 점수, 로컬 3B 응답 및 플랜 정의 |
 
 ---
 
 ## 2. RTX PRO 6000 (96GB) 환경 구축
 
 ```bash
-git clone <GITHUB_REPO_URL> shared_prefill_v2
-cd shared_prefill_v2
+git clone https://github.com/yein0330/shared_signal.git
+cd shared_signal
 
 python3 -m venv .venv
 source .venv/bin/activate
