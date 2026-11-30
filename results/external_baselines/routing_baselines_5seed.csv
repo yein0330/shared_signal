@@ -1,0 +1,10 @@
+Router,AUROC_mean,AUROC_std,AUPRC_mean,ErrCap30_mean,ErrCap30_std,E2_Spearman_mean,Extra_Params,Extra_VRAM,Extra_Latency
+Random,0.4951,0.0223,0.4317,0.2929,0.0259,0.0703,0M,0.0 GB,0.0 ms
+R0_final_entropy,0.6183,0.0,0.5454,0.3881,0.0,0.3516,0M,0.0 GB,0.0 ms
+Route_Length_Heuristic,0.6604,0.0,0.552,0.481,0.0,0.5275,0M,0.0 GB,0.0 ms
+Route_BlackBox_Text,0.4828,0.0307,0.4266,0.2967,0.0287,-0.3593,109.5M (bge-base-en-v1.5),+0.238 GB,+4.97 ms
+SelfVerify_Pre,0.7262,0.0,0.6616,0.4214,0.0,0.9011,0M (2nd prefill),0.0 GB,+388.04 ms (full re-prefill)
+SelfVerify_Post,0.7393,0.0,0.6951,0.4786,0.0,0.8077,0M (2nd prefill),0.0 GB,+390.46 ms (full re-prefill)
+probe_full (m=0),0.7022,0.0257,0.631,0.4176,0.0316,0.6066,0.002M (linear),0.0 GB,+0.1 ms (shared prefill)
+C_capF+output (m=8),0.6756,0.0253,0.6229,0.4257,0.0171,0.5198,0.002M (linear),0.0 GB,Early-Exit 8tok (shared KV)
+C_capF+output (m=64),0.7193,0.0116,0.6763,0.4681,0.0151,0.7571,0.002M (linear),0.0 GB,Full decode (shared KV)

@@ -1,0 +1,9 @@
+Experiment,Router,Score,Budget,Routed_N,Sum_KeptTok,Eff_KeepRatio,Server_Tok_Pct,Sys_JudgeAcc_all,Sys_JudgeAcc_valid,Sys_F1_valid,Routed_LocalAcc,Routed_ServerAcc,Routed_ServerAcc_valid,Routed_Correct_N,Acc_dialog,Acc_multihop,Acc_singledoc,Acc_longmem,dRouted_pp_vs_base,Win_vs_base,Loss_vs_base
+B_late5_c_uniform,probe_full_k20,late5:c_uniform,Fixed_0.30,309,635065,0.2993,11.685,0.5505,0.577,0.2914,0.3722,0.3981,0.4312,123,0.75,0.437,0.6301,0.5132,0.0,0,0
+B_late5_c_topk2,probe_full_k20,late5:c_topk2,Fixed_0.30,309,634919,0.2993,11.683,0.5573,0.5842,0.2924,0.3722,0.4207,0.4565,130,0.765,0.4409,0.6336,0.5219,2.27,21,14
+B_late5_c_topk4,probe_full_k20,late5:c_topk4,Fixed_0.30,309,634910,0.2993,11.682,0.5495,0.576,0.2906,0.3722,0.3948,0.4275,122,0.755,0.437,0.6233,0.5132,-0.32,12,13
+B_late5_c_sharp,probe_full_k20,late5:c_sharp,Fixed_0.30,309,635064,0.2993,11.685,0.5466,0.5729,0.2906,0.3722,0.3851,0.4167,119,0.76,0.4213,0.6233,0.5132,-1.29,10,14
+B_midlate_c_uniform,probe_full_k20,midlate:c_uniform,Fixed_0.30,309,634925,0.2993,11.683,0.5534,0.5791,0.2899,0.3722,0.4078,0.4384,126,0.76,0.4606,0.6233,0.4956,0.97,28,25
+B_midlate_c_topk2,probe_full_k20,midlate:c_topk2,Fixed_0.30,309,634246,0.299,11.67,0.5544,0.5811,0.2899,0.3722,0.411,0.4457,127,0.75,0.4646,0.6267,0.5044,1.29,29,25
+B_midlate_c_topk4,probe_full_k20,midlate:c_topk4,Fixed_0.30,309,634790,0.2992,11.68,0.5592,0.5852,0.2914,0.3722,0.4272,0.4601,132,0.76,0.4567,0.637,0.5088,2.91,32,23
+B_midlate_c_sharp,probe_full_k20,midlate:c_sharp,Fixed_0.30,309,634902,0.2993,11.682,0.5544,0.5801,0.2892,0.3722,0.411,0.442,127,0.75,0.4646,0.6267,0.5,1.29,25,21

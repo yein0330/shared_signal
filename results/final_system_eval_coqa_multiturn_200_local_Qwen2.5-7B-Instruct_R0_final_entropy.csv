@@ -1,0 +1,6 @@
+Method,Server_Ratio,Avg_Kept_Tokens,System_Avg_F1
+Local_SLM_Only (0% Server),0.0,0.0,0.5116
+R0_final_entropy + C0_base,0.3,179.7,0.4568
+R0_final_entropy + C1_decoupled,0.3,179.9,0.4241
+R0_final_entropy + C2_topdown,0.3,180.0,0.4964
+R0_final_entropy + C3_adaptive,0.3,179.8,0.5134

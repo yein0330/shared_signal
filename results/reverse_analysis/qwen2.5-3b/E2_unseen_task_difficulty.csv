@@ -1,0 +1,14 @@
+task,N,true_err,pred_err_query,pred_err_full,train_mean_err
+single-session-assistant,40,0.05,0.387,0.082,0.486
+single-session-user,40,0.2,0.534,0.356,0.48
+multifieldqa_en,99,0.222,0.56,0.373,0.496
+knowledge-update,40,0.25,0.572,0.535,0.478
+coqa,200,0.265,0.497,0.287,0.521
+qasper,98,0.49,0.378,0.295,0.466
+hotpotqa,84,0.548,0.555,0.594,0.461
+2wikimqa,97,0.577,0.671,0.606,0.456
+narrativeqa,95,0.653,0.38,0.568,0.448
+single-session-preference,30,0.767,0.211,0.714,0.459
+temporal-reasoning,40,0.775,0.519,0.623,0.455
+musique,73,0.781,0.534,0.715,0.443
+multi-session,38,1.0,0.434,0.847,0.447

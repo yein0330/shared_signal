@@ -1,0 +1,5 @@
+k,Comparison,dAUROC_all_mean,dAUROC_valid_mean,dErrCap30_all_mean,dErrCap30_valid_mean
+k=20,C_capF+output+R1 - C_capF+output,-0.0067,-0.0073,-0.0072,-0.009
+k=20,C_capF+R0+R1 - C_capF+R0,-0.0152,-0.0157,-0.0132,-0.0105
+all,C_capF+output+R1 - C_capF+output,0.0014,0.0024,-0.0064,-0.0071
+all,C_capF+R0+R1 - C_capF+R0,-0.0014,-0.0009,0.0042,0.0024

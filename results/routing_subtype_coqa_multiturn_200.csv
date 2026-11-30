@@ -1,0 +1,6 @@
+Subtype,N,SLM_ErrRate,R0_final_entropy,R1_d_conflict,R2_h_late_x_conflict,R3_bottom_up
+cnn,39,0.59,0.7962,0.5408,0.4375,0.4321
+gutenberg,46,0.609,0.5556,0.3671,0.5794,0.5933
+mctest,36,0.556,0.3625,0.5563,0.2906,0.2875
+race,36,0.472,0.5944,0.5325,0.4923,0.483
+wikipedia,43,0.442,0.5833,0.4868,0.3092,0.3268

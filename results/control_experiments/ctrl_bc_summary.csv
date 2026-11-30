@@ -1,0 +1,12 @@
+Group,Compression,Avg_KeptTok,Sys_JudgeAcc_all,Sys_JudgeAcc_valid,Sys_F1_valid,Routed_LocalAcc,Routed_ServerAcc,Routed_ServerAcc_valid,Routed_ExactCorrect_N
+Ref,Local_SLM_Only,0.0,0.5427,0.5688,0.2849,0.301,0.301,0.3169,93
+Ref,Full_Context,6140.1,0.5922,0.6222,0.2935,0.301,0.466,0.5,144
+Ref,C0_base,1833.8,0.5437,0.5729,0.2756,0.301,0.3042,0.331,94
+Ref,C2_topdown,1834.0,0.5563,0.5862,0.2852,0.301,0.3463,0.3768,107
+Ref,C3_adaptive,1834.7,0.566,0.5965,0.2861,0.301,0.3786,0.412,117
+Ctrl-B,C2_fixed_mean,1834.9,0.5621,0.5924,0.2874,0.301,0.3657,0.3979,113
+Ctrl-B,C2_pure_topdown,1834.8,0.5718,0.5996,0.2902,0.301,0.3981,0.4225,123
+Ctrl-B,C3_shuffled,1834.6,0.566,0.5945,0.2866,0.301,0.3786,0.4049,117
+Ctrl-C,C2_uniform_0.3,1834.3,0.5621,0.5924,0.2845,0.301,0.3657,0.3979,113
+Ctrl-C,C2_uniform_mean,1834.7,0.567,0.5965,0.2863,0.301,0.3819,0.412,118
+Ctrl-C,C2_pure_uniform,1835.4,0.568,0.5975,0.29,0.301,0.3851,0.4155,119

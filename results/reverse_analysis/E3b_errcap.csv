@@ -1,0 +1,7 @@
+signal,ErrCap@20%,LocalAcc@20%,ErrCap@30%,LocalAcc@30%,ErrCap@50%,LocalAcc@50%
+out_mean_ent,0.305,0.593,0.439,0.625,0.66,0.682
+R1_d_conflict,0.217,0.542,0.336,0.556,0.531,0.561
+probe_query,0.204,0.534,0.303,0.534,0.515,0.546
+C_output(ent+abstain),0.34,0.614,0.458,0.638,0.658,0.68
+C_capQ+output+R1,0.329,0.607,0.445,0.629,0.634,0.657
+C_prefill_only(capQ+R0+R1),0.197,0.53,0.294,0.528,0.535,0.565

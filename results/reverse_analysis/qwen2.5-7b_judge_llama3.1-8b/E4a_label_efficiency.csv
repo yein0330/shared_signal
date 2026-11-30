@@ -1,0 +1,8 @@
+,pooled_AUROC,pooled_AUROC,task_spearman,task_spearman
+,mean,std,mean,std
+labels_per_task,,,,
+5,0.679,0.04,0.408,0.158
+10,0.658,0.021,0.265,0.267
+20,0.702,0.02,0.52,0.116
+40,0.687,0.006,0.415,0.143
+all,0.704,,0.608,

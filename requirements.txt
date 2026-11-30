@@ -1,0 +1,13 @@
+# RTX 4090 (CUDA 12.x) 환경용 패키지 목록
+# PyTorch는 환경에 맞는 CUDA 버전으로 별도 설치 권장:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu124
+transformers>=4.46.0,<5.0
+accelerate>=0.34.0
+datasets>=3.0.0,<4.0
+huggingface_hub>=0.26.0
+scikit-learn>=1.5.0
+scipy>=1.13.0
+pandas>=2.2.0
+pyyaml>=6.0.1
+tqdm>=4.66.0
+requests>=2.32.0

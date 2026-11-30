@@ -1,0 +1,14 @@
+family,task,N,err_judge,err_f1,trunc,evid_lost,abstain,out_words
+dialog,coqa,200,0.265,0.535,0.0,0,0.005,5.0
+longmem,knowledge-update,40,0.25,0.925,0.075,0,0.025,13.0
+longmem,multi-session,40,1.0,0.975,0.8,2,0.175,28.5
+longmem,single-session-assistant,40,0.05,0.725,0.0,0,0.0,16.0
+longmem,single-session-preference,30,0.767,1.0,0.0,0,0.0,44.5
+longmem,single-session-user,40,0.2,1.0,0.0,0,0.075,14.0
+longmem,temporal-reasoning,40,0.775,0.975,0.125,0,0.125,21.5
+multihop,2wikimqa,100,0.59,0.97,0.3,3,0.04,15.0
+multihop,hotpotqa,100,0.61,0.87,0.91,16,0.11,15.0
+multihop,musique,100,0.84,0.95,0.99,27,0.26,20.0
+singledoc,multifieldqa_en,100,0.23,0.6,0.38,1,0.02,18.5
+singledoc,narrativeqa,100,0.67,0.95,1.0,5,0.15,15.0
+singledoc,qasper,100,0.5,0.81,0.09,2,0.04,20.0

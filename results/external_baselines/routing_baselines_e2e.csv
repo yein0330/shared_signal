@@ -1,0 +1,19 @@
+Experiment,Router,Score,Budget,Routed_N,Sum_KeptTok,Eff_KeepRatio,Server_Tok_Pct,Sys_JudgeAcc_all,Sys_JudgeAcc_valid,Sys_F1_valid,Routed_LocalAcc,Routed_ServerAcc,Routed_ServerAcc_valid,Routed_Correct_N,Acc_dialog,Acc_multihop,Acc_singledoc,Acc_longmem
+Random__Full,Random,Full_Context,Full,309,1649850,1.0,30.357,0.566,0.5955,0.2963,0.5405,0.6181,0.6407,191,0.8,0.4449,0.6575,0.5044
+Random__topk4_k30,Random,midlate:c_topk4,keep=0.30,309,494301,0.2996,9.095,0.5544,0.5842,0.2942,0.5405,0.5793,0.6034,179,0.765,0.437,0.6438,0.5132
+R0_final_entropy__Full,R0_final_entropy,Full_Context,Full,309,1575582,1.0,28.991,0.5767,0.6057,0.2875,0.4434,0.5566,0.5738,172,0.79,0.4173,0.6301,0.6228
+R0_final_entropy__topk4_k30,R0_final_entropy,midlate:c_topk4,keep=0.30,309,469119,0.2977,8.632,0.5641,0.5914,0.2777,0.4434,0.5146,0.5268,159,0.79,0.4252,0.6233,0.5614
+Route_Length_Heuristic__Full,Route_Length_Heuristic,Full_Context,Full,404,3309568,1.0,60.896,0.5709,0.5986,0.2789,0.3738,0.4455,0.5029,180,0.765,0.4724,0.6438,0.5351
+Route_Length_Heuristic__topk4_k30,Route_Length_Heuristic,midlate:c_topk4,keep=0.30,404,991825,0.2997,18.25,0.5641,0.5903,0.2853,0.3738,0.4282,0.4799,173,0.765,0.4488,0.6438,0.5263
+Route_BlackBox_Text__Full,Route_BlackBox_Text,Full_Context,Full,309,1494211,1.0,27.494,0.5777,0.6057,0.2918,0.5469,0.6634,0.6915,205,0.815,0.4409,0.6233,0.5833
+Route_BlackBox_Text__topk4_k30,Route_BlackBox_Text,midlate:c_topk4,keep=0.30,309,446513,0.2988,8.216,0.5748,0.6016,0.2918,0.5469,0.6537,0.678,202,0.815,0.4567,0.6267,0.5439
+SelfVerify_Pre__Full,SelfVerify_Pre,Full_Context,Full,309,2208317,1.0,40.633,0.5748,0.6037,0.2867,0.2913,0.3981,0.4583,123,0.77,0.4449,0.6507,0.5746
+SelfVerify_Pre__topk4_k30,SelfVerify_Pre,midlate:c_topk4,keep=0.30,309,660658,0.2992,12.156,0.567,0.5934,0.2861,0.2913,0.3722,0.4205,115,0.775,0.4331,0.637,0.557
+SelfVerify_Post__Full,SelfVerify_Post,Full_Context,Full,324,2139866,1.0,39.374,0.5806,0.6088,0.2907,0.25,0.3704,0.4194,120,0.77,0.4724,0.6507,0.5658
+SelfVerify_Post__topk4_k30,SelfVerify_Post,midlate:c_topk4,keep=0.30,324,640696,0.2994,11.789,0.5718,0.6006,0.2867,0.25,0.3426,0.3907,111,0.775,0.4606,0.6438,0.5482
+probe_full (m=0)__Full,probe_full (m=0),Full_Context,Full,309,2121527,1.0,39.036,0.566,0.5945,0.29,0.3722,0.4498,0.4928,139,0.765,0.4449,0.637,0.557
+probe_full (m=0)__topk4_k30,probe_full (m=0),midlate:c_topk4,keep=0.30,309,634790,0.2992,11.68,0.5592,0.5852,0.2914,0.3722,0.4272,0.4601,132,0.76,0.4567,0.637,0.5088
+C_capF+output (m=8)__Full,C_capF+output (m=8),Full_Context,Full,309,1887193,1.0,34.725,0.5922,0.6211,0.2957,0.3139,0.479,0.5254,148,0.79,0.4488,0.6575,0.6184
+C_capF+output (m=8)__topk4_k30,C_capF+output (m=8),midlate:c_topk4,keep=0.30,309,563525,0.2986,10.369,0.5728,0.6006,0.2899,0.3139,0.4142,0.4529,128,0.78,0.4567,0.637,0.557
+C_capF+output (m=64)__Full,C_capF+output (m=64),Full_Context,Full,309,1898460,1.0,34.932,0.5942,0.6242,0.2933,0.2783,0.4498,0.4824,139,0.79,0.4528,0.6678,0.614
+C_capF+output (m=64)__topk4_k30,C_capF+output (m=64),midlate:c_topk4,keep=0.30,309,566952,0.2986,10.432,0.5757,0.6057,0.2878,0.2783,0.3883,0.419,120,0.785,0.4567,0.6473,0.5614

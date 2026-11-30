@@ -1,0 +1,13 @@
+signal,pooled_AUROC,within_task_AUROC
+C_capF+output+R1,0.786,0.739
+probe_full,0.765,0.693
+C_capF+R0+R1(prefill_only),0.745,0.687
+out_mean_ent,0.716,0.69
+C_output(ent+abstain),0.7,0.716
+C_output+R1,0.694,0.708
+C_capQ+output+R1,0.683,0.7
+R0_final_entropy,0.609,0.6
+out_abstain,0.556,0.559
+R1_d_conflict,0.532,0.592
+probe_query,0.497,0.507
+qo_first_ent,0.494,0.503

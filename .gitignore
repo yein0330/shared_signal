@@ -1,0 +1,16 @@
+# Python / virtualenv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Large datasets, binary feature dumps, caches, logs, legacy runs
+data/
+logs/
+runs_v0_raw_prompt/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.tmp
+.DS_Store

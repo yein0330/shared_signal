@@ -1,0 +1,15 @@
+Experiment,Router,Score,Budget,Routed_N,Sum_KeptTok,Eff_KeepRatio,Server_Tok_Pct,Sys_JudgeAcc_all,Sys_JudgeAcc_valid,Sys_F1_valid,Routed_LocalAcc,Routed_ServerAcc,Routed_ServerAcc_valid,Routed_Correct_N,Acc_dialog,Acc_multihop,Acc_singledoc,Acc_longmem,m_limit,Avg_Routed_LocalTok,Wasted_Decode_Saved_Pct,Total_LocalDec_Pct
+EE_m0_ZeroDecode_Full,m0_ZeroDecode,Full_Context,Full,309,2121527,1.0,39.036,0.566,0.5945,0.29,0.3722,0.4498,0.4928,139,0.765,0.4449,0.637,0.557,0,0.0,100.0,65.8
+EE_m0_ZeroDecode_topk4_k30,m0_ZeroDecode,midlate:c_topk4,keep=0.30,309,634790,0.2992,11.68,0.5592,0.5852,0.2914,0.3722,0.4272,0.4601,132,0.76,0.4567,0.637,0.5088,0,0.0,100.0,65.8
+EE_m1_Prefill1Tok_Full,m1_Prefill1Tok,Full_Context,Full,309,1760397,1.0,32.391,0.5757,0.6037,0.2907,0.4175,0.5275,0.5679,163,0.8,0.4331,0.6301,0.5877,1,1.0,95.9,70.9
+EE_m1_Prefill1Tok_topk4_k30,m1_Prefill1Tok,midlate:c_topk4,keep=0.30,309,525652,0.2986,9.672,0.5641,0.5914,0.2836,0.4175,0.4887,0.525,151,0.795,0.437,0.6267,0.5395,1,1.0,95.9,70.9
+EE_m2_EarlyExit_Full,m2_EarlyExit,Full_Context,Full,309,1845614,1.0,33.959,0.5796,0.6078,0.2934,0.3883,0.5113,0.562,158,0.79,0.4449,0.6301,0.6009,2,1.98,92.6,69.3
+EE_m2_EarlyExit_topk4_k30,m2_EarlyExit,midlate:c_topk4,keep=0.30,309,550879,0.2985,10.136,0.5699,0.5975,0.2883,0.3883,0.479,0.5255,148,0.805,0.4449,0.6301,0.5439,2,1.98,92.6,69.3
+EE_m4_EarlyExit_Full,m4_EarlyExit,Full_Context,Full,309,1903528,1.0,35.025,0.5835,0.6129,0.2936,0.3722,0.5081,0.5636,157,0.775,0.4449,0.6507,0.6096,4,3.95,86.3,69.2
+EE_m4_EarlyExit_topk4_k30,m4_EarlyExit,midlate:c_topk4,keep=0.30,309,568321,0.2986,10.457,0.5689,0.5965,0.2914,0.3722,0.4595,0.5055,142,0.79,0.4409,0.637,0.5482,4,3.95,86.3,69.2
+EE_m8_EarlyExit_Full,m8_EarlyExit,Full_Context,Full,309,1887193,1.0,34.725,0.5922,0.6211,0.2957,0.3139,0.479,0.5254,148,0.79,0.4488,0.6575,0.6184,8,7.65,74.1,73.0
+EE_m8_EarlyExit_topk4_k30,m8_EarlyExit,midlate:c_topk4,keep=0.30,309,563525,0.2986,10.369,0.5728,0.6006,0.2899,0.3139,0.4142,0.4529,128,0.78,0.4567,0.637,0.557,8,7.65,74.1,73.0
+EE_m16_EarlyExit_Full,m16_EarlyExit,Full_Context,Full,309,1926583,1.0,35.449,0.5913,0.6211,0.2973,0.2913,0.4531,0.4964,140,0.8,0.4449,0.6712,0.5965,16,14.19,52.1,81.0
+EE_m16_EarlyExit_topk4_k30,m16_EarlyExit,midlate:c_topk4,keep=0.30,309,575530,0.2987,10.59,0.5757,0.6037,0.2908,0.2913,0.4013,0.4353,124,0.8,0.4488,0.6473,0.5482,16,14.19,52.1,81.0
+EE_m64_FullCascade_Full,m64_FullCascade,Full_Context,Full,309,1898460,1.0,34.932,0.5942,0.6242,0.2933,0.2783,0.4498,0.4824,139,0.79,0.4528,0.6678,0.614,64,30.53,0.0,100.0
+EE_m64_FullCascade_topk4_k30,m64_FullCascade,midlate:c_topk4,keep=0.30,309,566952,0.2986,10.432,0.5757,0.6057,0.2878,0.2783,0.3883,0.419,120,0.785,0.4567,0.6473,0.5614,64,30.53,0.0,100.0

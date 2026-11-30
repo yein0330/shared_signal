@@ -1,0 +1,16 @@
+family,resp_type,correct,error,err_rate
+dialog,abstain,0,1,1.0
+dialog,long(>5w),62,34,0.354
+dialog,short(<=5w),85,18,0.175
+longmem,abstain,1,15,0.938
+longmem,hit_max_len,10,22,0.688
+longmem,long(>5w),104,75,0.419
+longmem,short(<=5w),1,0,0.0
+multihop,abstain,0,21,1.0
+multihop,hit_max_len,1,4,0.8
+multihop,long(>5w),81,112,0.58
+multihop,short(<=5w),13,22,0.629
+singledoc,abstain,2,17,0.895
+singledoc,hit_max_len,10,6,0.375
+singledoc,long(>5w),135,103,0.433
+singledoc,short(<=5w),13,6,0.316

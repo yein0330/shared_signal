@@ -1,0 +1,14 @@
+{
+  "N_samples": 20,
+  "same_forward_hook_max_abs_diff": 0.0006834268569946289,
+  "same_forward_keep30_exact_match": 0.95,
+  "sdpa_vs_eager_c_topk4_max_abs_diff_max": 0.007019855082035065,
+  "sdpa_vs_eager_c_topk4_max_abs_diff_mean": 0.0026514426339417697,
+  "sdpa_vs_eager_c_topk4_mean_abs_diff": 3.679727515191189e-05,
+  "sdpa_vs_eager_spearman_mean": 0.9994196457465925,
+  "sdpa_vs_eager_spearman_min": 0.9984945024025169,
+  "sdpa_vs_eager_keep30_token_jaccard_mean": 0.9760060492418084,
+  "sdpa_vs_eager_keep30_text_exact_match": 0.35,
+  "L28_hidden_max_abs_diff_max": 1.0,
+  "L28_hidden_max_abs_diff_mean": 0.4921875
+}

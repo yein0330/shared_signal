@@ -1,0 +1,60 @@
+# ==============================================================================
+# Conflict-Aware Shared Prefill (RTX 4090 24GB) 중앙 설정 파일
+# ==============================================================================
+experiment_name: "conflict_aware_rtx4090_v2"
+seed: 42
+
+paths:
+  datasets_dir: "data/datasets"
+  features_dir: "data/features"
+  payloads_dir: "data/payloads"
+  api_cache_dir: "data/api_cache"
+  results_dir: "results"
+  logs_dir: "logs"
+
+# [Step 1] 데이터 수집 설정
+data_collection:
+  download_personal_snapshot: false
+  personal_snapshot_repo: "YenYein/shared-prefill-research"
+  longbench_subsets: ["hotpotqa", "2wikimqa", "musique"]
+  longbench_max_per_subset: 100
+  longmemeval_max_samples: 200
+  longmemeval_filter_types: null   # 예: ["knowledge-update", "temporal-reasoning"]
+  coqa_max_samples: 200
+  coqa_min_turns: 6
+
+# [Step 2] 로컬 SLM 1회 Shared Prefill 설정 (RTX 4090 24GB 기준)
+slm:
+  active_dataset: "data/datasets/longmemeval_oracle_200.jsonl"
+  max_samples_to_run: 200          # 디버깅 시 5~10으로 줄여 먼저 테스트하세요
+  model_name: "Qwen/Qwen2.5-3B-Instruct"
+  dtype: "bfloat16"                # RTX 4090 네이티브 BF16 고정
+  attn_implementation: "eager"     # output_attentions=True 필수 옵션
+  max_context_tokens: 4096         # 24GB VRAM + eager 어텐션 안전 상한 (7B 사용 시 2048~3072 권장)
+  max_new_tokens: 64
+  save_every: 15                   # 15문항마다 원자적 체크포인트 저장
+
+# [Step 2~3] 신호 추출 및 라우팅/압축 하이퍼파라미터
+signals:
+  num_late_layers: 6               # 후반부 6개 레이어 (R0~R2, C2/C3 Top-Down용)
+  mid_layer_ratio: [0.33, 0.67]    # 중간 레이어 구간 (C1 Decoupled, R3 Bottom-Up용)
+  local_f1_threshold: 0.5          # Local SLM Token-F1 >= 0.5이면 로컬 성공 판정
+
+ablation:
+  target_server_ratios: [0.1, 0.2, 0.3, 0.4, 0.5]
+  best_routing_signal: "R0_final_entropy"
+  target_ratio_key: "ratio_30"     # 서버 오프로딩 30% 기준 페이로드 생성
+  compression_granularity: "turn"  # 멀티턴: "turn" 권장 | 단일턴: "token" 권장
+  turn_pool_mode: "max"            # 턴 내부 토큰 점수 집계: "max" 또는 "mean"
+  keep_ratio: 0.3                  # 압축 후 유지 비율 (30%)
+  alpha: 0.3                       # C1, C2 고정 보정 가중치
+  adaptive_gamma: 2.0              # C3 동적 alpha 시그모이드 기울기
+
+# [Step 4] Stage 2 서버 LLM 평가 설정
+server_eval:
+  enabled: false                   # API 토큰/크레딧 준비 후 true로 변경 (또는 CLI --run)
+  backend: "local"                 # "local": 이 서버 GPU에서 transformers 추론(과금 없음) | "hf_api": HF Inference Providers(과금)
+  model_name: "Qwen/Qwen2.5-7B-Instruct"   # 일반화 단계에서 70B급으로 교체 (local이면 device_map=auto로 다중 GPU 분산)
+  dtype: "bfloat16"
+  max_tokens: 64
+  temperature: 0.0
