@@ -20,12 +20,17 @@ data/handoff_70b/{unique_prompts_70b.jsonl.gz, manifest_70b.json.gz} 만 있으�
 """
 import argparse
 import gc
+import glob
 import gzip
 import hashlib
 import importlib.util
 import json
 import os
+import signal
+import subprocess
 import sys
+import threading
+import time
 import warnings
 
 import numpy as np
@@ -55,7 +60,91 @@ e11 = _load("e11", "11_e2e_new_routing_eval.py")
 SYSTEM_PROMPT = "Answer the user's question concisely based strictly on the provided context."
 
 
-def generate_vllm(model_name, todo_items, cache, cache_path, max_model_len=10240, gpu_mem_util=0.90, quantization=None):
+def read_gpu_temp():
+    try:
+        out = subprocess.check_output(
+            ["nvidia-smi", "--query-gpu=temperature.gpu", "--format=csv,noheader,nounits"],
+            stderr=subprocess.DEVNULL, timeout=3,
+        ).decode().strip().splitlines()
+        return float(out[0]) if out else None
+    except Exception:
+        return None
+
+
+def read_cpu_temp():
+    try:
+        for name_path in sorted(glob.glob("/sys/class/hwmon/hwmon*/name")):
+            with open(name_path, "r") as f:
+                if f.read().strip() in ("k10temp", "coretemp", "zenpower"):
+                    d = os.path.dirname(name_path)
+                    vals = []
+                    for tp in sorted(glob.glob(os.path.join(d, "temp*_input"))):
+                        with open(tp, "r") as tf:
+                            vals.append(float(tf.read().strip()) / 1000.0)
+                    if vals:
+                        return max(vals)
+    except Exception:
+        pass
+    return None
+
+
+def start_thermal_watchdog(max_gpu_temp=0.0, max_cpu_temp=0.0, interval=5.0, consecutive=3):
+    if max_gpu_temp <= 0 and max_cpu_temp <= 0:
+        return None
+    stop_ev = threading.Event()
+
+    def _watch():
+        hot_streak = 0
+        while not stop_ev.is_set():
+            g = read_gpu_temp()
+            c = read_cpu_temp()
+            g_hot = (max_gpu_temp > 0 and g is not None and g >= max_gpu_temp)
+            c_hot = (max_cpu_temp > 0 and c is not None and c >= max_cpu_temp)
+            if g_hot or c_hot:
+                hot_streak += 1
+                print(f"\n[ThermalWatchdog] WARNING ({hot_streak}/{consecutive}): GPU={g}°C (limit {max_gpu_temp}°C) | CPU={c}°C (limit {max_cpu_temp}°C)", flush=True)
+                if hot_streak >= consecutive:
+                    print("[ThermalWatchdog] Thermal limit exceeded! Terminating safely (cache preserved).", flush=True)
+                    try:
+                        subprocess.run(["pkill", "-TERM", "-P", str(os.getpid())], stderr=subprocess.DEVNULL, timeout=3)
+                        time.sleep(2.0)
+                        subprocess.run(["pkill", "-KILL", "-P", str(os.getpid())], stderr=subprocess.DEVNULL, timeout=3)
+                    except Exception:
+                        pass
+                    os._exit(2)
+            else:
+                hot_streak = 0
+            stop_ev.wait(interval)
+
+    t = threading.Thread(target=_watch, daemon=True)
+    t.start()
+    return stop_ev
+
+
+def thermal_cooldown(cooldown_gpu_temp=0.0, cooldown_cpu_temp=0.0, max_wait=120.0):
+    if cooldown_gpu_temp <= 0 and cooldown_cpu_temp <= 0:
+        return
+    g0, c0 = read_gpu_temp(), read_cpu_temp()
+    need = ((cooldown_gpu_temp > 0 and g0 is not None and g0 > cooldown_gpu_temp) or
+            (cooldown_cpu_temp > 0 and c0 is not None and c0 > cooldown_cpu_temp))
+    if not need:
+        return
+    t0 = time.time()
+    print(f"[Cooldown] Start: GPU={g0}°C (target<={cooldown_gpu_temp}°C) | CPU={c0}°C (target<={cooldown_cpu_temp}°C)", flush=True)
+    while time.time() - t0 < max_wait:
+        time.sleep(5.0)
+        g, c = read_gpu_temp(), read_cpu_temp()
+        g_ok = (cooldown_gpu_temp <= 0 or g is None or g <= cooldown_gpu_temp)
+        c_ok = (cooldown_cpu_temp <= 0 or c is None or c <= cooldown_cpu_temp)
+        if g_ok and c_ok:
+            print(f"[Cooldown] Done in {time.time() - t0:.1f}s: GPU={g}°C | CPU={c}°C", flush=True)
+            return
+    g, c = read_gpu_temp(), read_cpu_temp()
+    print(f"[Cooldown] Max wait {max_wait:.0f}s reached: GPU={g}°C | CPU={c}°C", flush=True)
+
+
+def generate_vllm(model_name, todo_items, cache, cache_path, max_model_len=10240, gpu_mem_util=0.90,
+                  quantization=None, chunk_sz=128, cooldown_gpu_temp=0.0, cooldown_cpu_temp=0.0):
     from vllm import LLM, SamplingParams
     print(f"[vLLM] Loading {model_name} (max_model_len={max_model_len}, gpu_mem={gpu_mem_util}, quant={quantization})")
     tok = AutoTokenizer.from_pretrained(model_name)
@@ -84,7 +173,6 @@ def generate_vllm(model_name, todo_items, cache, cache_path, max_model_len=10240
         prompts.append(txt)
 
     # 청크 단위로 생성 및 즉시 캐시 저장 (중단 복구 안전)
-    chunk_sz = 128
     for i in tqdm(range(0, len(todo_items), chunk_sz), desc=f"vLLM Gen ({model_name.split('/')[-1]})"):
         sub_items = todo_items[i:i + chunk_sz]
         sub_prompts = prompts[i:i + chunk_sz]
@@ -93,6 +181,10 @@ def generate_vllm(model_name, todo_items, cache, cache_path, max_model_len=10240
             resp = out.outputs[0].text.strip()
             cache[it["pkey"]] = resp
             e11.append_jsonl_cache(cache_path, it["pkey"], resp)
+        g_now, c_now = read_gpu_temp(), read_cpu_temp()
+        print(f"[Chunk {i // chunk_sz + 1}/{(len(todo_items) + chunk_sz - 1) // chunk_sz}] cached={len(cache)} | GPU={g_now}°C | CPU={c_now}°C", flush=True)
+        if i + chunk_sz < len(todo_items):
+            thermal_cooldown(cooldown_gpu_temp, cooldown_cpu_temp)
 
     del llm
     gc.collect()
@@ -218,7 +310,14 @@ def main():
     ap.add_argument("--batch_size", type=int, default=2)
     ap.add_argument("--judge_model", default="meta-llama/Llama-3.1-8B-Instruct")
     ap.add_argument("--out_dir", default=None)
+    ap.add_argument("--chunk_size", type=int, default=128)
+    ap.add_argument("--cooldown_gpu_temp", type=float, default=0.0, help="Pause between chunks until GPU <= this °C (0=off)")
+    ap.add_argument("--cooldown_cpu_temp", type=float, default=0.0, help="Pause between chunks until CPU <= this °C (0=off)")
+    ap.add_argument("--max_gpu_temp", type=float, default=0.0, help="Abort safely if GPU >= this °C for 15s (0=off)")
+    ap.add_argument("--max_cpu_temp", type=float, default=0.0, help="Abort safely if CPU >= this °C for 15s (0=off)")
     args = ap.parse_args()
+
+    watchdog_stop = start_thermal_watchdog(args.max_gpu_temp, args.max_cpu_temp)
 
     srv_tag = args.server_model.split("/")[-1]
     j_tag = args.judge_model.split("/")[-1]
@@ -246,7 +345,9 @@ def main():
         if args.backend == "vllm":
             generate_vllm(args.server_model, todo, srv_cache, srv_cache_path,
                           max_model_len=args.max_model_len, gpu_mem_util=args.gpu_mem_util,
-                          quantization=args.quantization)
+                          quantization=args.quantization, chunk_sz=args.chunk_size,
+                          cooldown_gpu_temp=args.cooldown_gpu_temp,
+                          cooldown_cpu_temp=args.cooldown_cpu_temp)
         else:
             generate_transformers(args.server_model, todo, srv_cache, srv_cache_path,
                                   load_in_4bit=args.load_in_4bit, batch_size=args.batch_size)
@@ -262,8 +363,12 @@ def main():
     all_pairs = set()
     for s in samples:
         all_pairs.add((s["id"], s["local_pred"]))
+        all_pairs.add((s["id"], srv_cache[s["full_pkey"]]))
     for p in prompts:
         all_pairs.add((p["sid"], srv_cache[p["pkey"]]))
+    for pl in plans:
+        for idx_s, (pk, _) in pl["routed_map"].items():
+            all_pairs.add((samples[int(idx_s)]["id"], srv_cache[pk]))
 
     judge_jobs = []
     for sid, resp in sorted(all_pairs):
